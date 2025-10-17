@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SurveyGenAI - Smart Research Survey Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+        --primary: #4361ee;
+        --secondary: #3a0ca3;
+        --accent: #7209b7;
+        --light: #f8f9fa;
+        --light-gray: #e9ecef;
+        --medium-gray: #adb5bd;
+        --dark: #212529;
+        --success: #4cc9f0;
+        --warning: #f72585;
+        --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        --hover-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #f1f3f9, #e2e6ff);
+        color: var(--dark);
+        min-height: 100vh;
+        overflow-x: hidden;
+        line-height: 1.6;
+    }
+
+    header {
+        text-align: center;
+        padding: 80px 20px 50px;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #4361ee, #3a0ca3);
+        color: white;
+        border-radius: 0 0 30px 30px;
+        box-shadow: 0 5px 20px rgba(67, 97, 238, 0.3);
+    }
+
+    h1 {
+        font-size: 3.2em;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .tagline {
+        font-size: 1.3em;
+        margin-bottom: 30px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        opacity: 0.9;
+    }
+
+    .cta-button {
+        background: white;
+        color: var(--primary);
+        padding: 16px 45px;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1.1em;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+    }
+
+    .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 50px auto;
+        padding: 20px;
+    }
+
+    .card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        margin-bottom: 40px;
+        box-shadow: var(--card-shadow);
+        animation: fadeUp 0.8s ease;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid var(--light-gray);
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--hover-shadow);
+    }
+
+    h2 {
+        font-size: 2.2em;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+    }
+
+    .feature {
+        background: var(--light);
+        padding: 30px 25px;
+        border-radius: 15px;
+        border: 1px solid var(--light-gray);
+        transition: all 0.3s ease;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .feature::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary), var(--accent));
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+    }
+
+    .feature:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 25px rgba(67, 97, 238, 0.15);
+    }
+
+    .feature:hover::before {
+        transform: scaleX(1);
+    }
+
+    .feature-icon {
+        font-size: 3em;
+        margin-bottom: 15px;
+        display: inline-block;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .feature h3 {
+        font-size: 1.3em;
+        margin-bottom: 10px;
+        color: var(--dark);
+    }
+
+    .feature p {
+        color: var(--medium-gray);
+        font-size: 0.95em;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    label {
+        display: block;
+        font-weight: 500;
+        color: var(--dark);
+        margin-bottom: 8px;
+        font-size: 1.05em;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 14px 18px;
+        border-radius: 12px;
+        border: 1px solid var(--light-gray);
+        font-size: 1em;
+        background: white;
+        color: var(--dark);
+        outline: none;
+        transition: all 0.3s ease;
+    }
+
+    input::placeholder, textarea::placeholder {
+        color: var(--medium-gray);
+    }
+
+    input:focus, select:focus, textarea:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+    }
+
+    .generate-btn {
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: white;
+        border: none;
+        padding: 16px 45px;
+        border-radius: 12px;
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 10px;
+        width: 100%;
+        box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+    }
+
+    .generate-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
+    }
+
+    .generate-btn:active {
+        transform: translateY(-1px);
+    }
+
+    .output {
+        display: none;
+        margin-top: 30px;
+        background: var(--light);
+        border-left: 5px solid var(--primary);
+        padding: 25px;
+        border-radius: 12px;
+        white-space: pre-wrap;
+        animation: fadeIn 0.5s ease;
+        position: relative;
+    }
+
+    .output-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+    }
+
+    .action-btn {
+        padding: 8px 15px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.9em;
+        transition: all 0.3s ease;
+        border: none;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .download-btn {
+        background: var(--primary);
+        color: white;
+    }
+
+    .view-answers-btn {
+        background: var(--accent);
+        color: white;
+    }
+
+    .copy-btn {
+        background: var(--light-gray);
+        color: var(--dark);
+        border: 1px solid var(--medium-gray);
+    }
+
+    .action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .answers-section {
+        display: none;
+        margin-top: 20px;
+        padding: 20px;
+        background: var(--light);
+        border-radius: 12px;
+        border: 1px solid var(--light-gray);
+    }
+
+    .answers-section h4 {
+        color: var(--primary);
+        margin-bottom: 15px;
+        font-size: 1.2em;
+    }
+
+    .answer-item {
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid var(--light-gray);
+    }
+
+    .answer-item:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .question-text {
+        font-weight: 500;
+        margin-bottom: 8px;
+        color: var(--dark);
+    }
+
+    .answer-text {
+        color: var(--medium-gray);
+        font-style: italic;
+    }
+
+    footer {
+        text-align: center;
+        padding: 50px 20px;
+        background: white;
+        margin-top: 60px;
+        border-top: 1px solid var(--light-gray);
+        box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.03);
+    }
+
+    footer h3 {
+        font-size: 1.5em;
+        margin-bottom: 10px;
+        color: var(--primary);
+    }
+
+    footer p {
+        color: var(--medium-gray);
+        margin-top: 10px;
+        font-size: 0.95em;
+    }
+
+    @keyframes fadeUp {
+        from {opacity: 0; transform: translateY(40px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        h1 {
+            font-size: 2.5em;
+        }
+        
+        .tagline {
+            font-size: 1.1em;
+        }
+        
+        .card {
+            padding: 25px;
+        }
+        
+        h2 {
+            font-size: 1.8em;
+        }
+        
+        .features {
+            grid-template-columns: 1fr;
+        }
+        
+        .output-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .action-buttons {
+            width: 100%;
+            justify-content: space-between;
+        }
+    }
+</style>
+</head>
+<body>
+<header>
+    <h1>SurveyGenAI</h1>
+    <p class="tagline">AI-powered tool to craft intelligent and unbiased research survey questions</p>
+    <button class="cta-button" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})">Try Now</button>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>✨ Key Highlights</h2>
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🤖</div>
+                <h3>AI-Powered Generation</h3>
+                <p>Instantly create meaningful survey questions using simulated AI intelligence.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎓</div>
+                <h3>Research Focused</h3>
+                <p>Designed specifically for academic, social science, and business research surveys.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🧩</div>
+                <h3>Multiple Question Types</h3>
+                <p>Generate open-ended, Likert-scale, or multiple-choice questions easily.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">⚖</div>
+                <h3>Bias-Free Wording</h3>
+                <p>Ensures clear and balanced phrasing to maintain objectivity in research.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="demo" class="card">
+        <h2>🧠 Live Demo: Generate Survey Questions</h2>
+        
+        <div class="form-group">
+            <label for="topicInput">Research Topic</label>
+            <input id="topicInput" type="text" placeholder="e.g., Remote Work, Climate Change, Education">
+        </div>
+        
+        <div class="form-group">
+            <label for="typeInput">Question Type</label>
+            <select id="typeInput">
+                <option>Open-ended</option>
+                <option>Likert Scale</option>
+                <option>Multiple Choice</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="countInput">Number of Questions</label>
+            <input id="countInput" type="number" min="1" max="10" placeholder="e.g., 3">
+        </div>
+        
+        <div class="form-group">
+            <label for="audienceInput">Target Audience (Optional)</label>
+            <input id="audienceInput" type="text" placeholder="e.g., Students, Employees, General Public">
+        </div>
+
+        <button class="generate-btn" onclick="generateQuestions()">
+            <span>Generate Questions</span>
+            <span>🚀</span>
+        </button>
+
+        <div id="output" class="output">
+            <div class="output-header">
+                <h3>Generated Questions</h3>
+                <div class="action-buttons">
+                    <button class="action-btn download-btn" onclick="downloadAsWord()">
+                        <span>📥</span> Download as Word
+                    </button>
+                    <button class="action-btn view-answers-btn" onclick="toggleAnswers()">
+                        <span>👁️</span> View Answers
+                    </button>
+                    <button class="action-btn copy-btn" onclick="copyToClipboard()">
+                        <span>📋</span> Copy
+                    </button>
+                </div>
+            </div>
+            <div id="outputContent"></div>
+            
+            <div id="answersSection" class="answers-section">
+                <h4>Sample Answers</h4>
+                <div id="answersContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>💡 Use Cases</h2>
+        <ul style="line-height:2; font-size:1.05em; padding-left: 20px;">
+            <li>Creating academic research survey forms effortlessly.</li>
+            <li>Designing unbiased marketing or UX feedback questions.</li>
+            <li>Assisting professors and students in questionnaire building.</li>
+            <li>Reducing time in drafting data collection forms.</li>
+        </ul>
+    </div>
+</div>
+
+<footer>
+    <h3>SurveyGenAI © 2025</h3>
+    <p>Empowering researchers with intelligent question design</p>
+</footer>
+
+<script>
+function generateQuestions() {
+    const topic = document.getElementById("topicInput").value || "Online Learning";
+    const type = document.getElementById("typeInput").value;
+    const count = parseInt(document.getElementById("countInput").value) || 3;
+    const audience = document.getElementById("audienceInput").value || "participants";
+
+    const openEnded = [
+        `What are the key challenges you face in ${topic.toLowerCase()}?`,
+        `How has ${topic.toLowerCase()} influenced your daily activities?`,
+        `What improvements do you suggest for better outcomes in ${topic.toLowerCase()}?`,
+        `In your opinion, how effective is ${topic.toLowerCase()} in current scenarios?`,
+        `What aspects of ${topic.toLowerCase()} do you find most valuable?`,
+        `Describe your overall experience with ${topic.toLowerCase()}.`,
+        `What factors would encourage you to engage more with ${topic.toLowerCase()}?`
+    ];
+
+    const likert = [
+        `I am satisfied with the overall impact of ${topic.toLowerCase()}. (1-Strongly Disagree → 5-Strongly Agree)`,
+        `${topic} has significantly improved my productivity. (1-Strongly Disagree → 5-Strongly Agree)`,
+        `The benefits of ${topic.toLowerCase()} outweigh the drawbacks. (1-Strongly Disagree → 5-Strongly Agree)`,
+        `I would recommend ${topic.toLowerCase()} to others. (1-Strongly Disagree → 5-Strongly Agree)`,
+        `${topic} meets my expectations effectively. (1-Strongly Disagree → 5-Strongly Agree)`
+    ];
+
+    const mcq = [
+        `How frequently do you engage with ${topic.toLowerCase()}?\n(a) Daily\n(b) Weekly\n(c) Occasionally\n(d) Never`,
+        `What best describes your perception of ${topic.toLowerCase()}?\n(a) Very Positive\n(b) Neutral\n(c) Negative\n(d) Unsure`,
+        `Which aspect of ${topic.toLowerCase()} do you value most?\n(a) Accessibility\n(b) Quality\n(c) Cost-effectiveness\n(d) Innovation`,
+        `What is your primary motivation for engaging with ${topic.toLowerCase()}?\n(a) Professional Development\n(b) Personal Interest\n(c) Academic Requirements\n(d) Other`,
+        `How would you rate your knowledge level regarding ${topic.toLowerCase()}?\n(a) Beginner\n(b) Intermediate\n(c) Advanced\n(d) Expert`
+    ];
+
+    let pool = type === "Likert Scale" ? likert : type === "Multiple Choice" ? mcq : openEnded;
+    let output = `Survey Questions for: ${topic}\nTarget Audience: ${audience}\nQuestion Type: ${type}\n\n`;
+
+    // Shuffle the pool to get random questions
+    const shuffledPool = [...pool].sort(() => 0.5 - Math.random());
+    
+    for (let i = 0; i < Math.min(count, shuffledPool.length); i++) {
+        output += `${i + 1}. ${shuffledPool[i]}\n\n`;
+    }
+
+    document.getElementById("outputContent").innerText = output.trim();
+    document.getElementById("output").style.display = "block";
+    
+    // Generate sample answers
+    generateSampleAnswers(topic, type, shuffledPool.slice(0, count));
+    
+    // Scroll to output
+    document.getElementById("output").scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function generateSampleAnswers(topic, type, questions) {
+    let answersHTML = '';
+    
+    questions.forEach((question, index) => {
+        answersHTML += `<div class="answer-item">
+            <div class="question-text">${index + 1}. ${question.split('\n')[0]}</div>
+            <div class="answer-text">${getSampleAnswer(topic, type, question)}</div>
+        </div>`;
+    });
+    
+    document.getElementById("answersContent").innerHTML = answersHTML;
+}
+
+function getSampleAnswer(topic, type, question) {
+    if (type === "Multiple Choice") {
+        const options = question.split('\n').slice(1);
+        if (options.length > 0) {
+            // Return a random option as sample answer
+            const randomOption = options[Math.floor(Math.random() * options.length)];
+            return `Sample response: ${randomOption.trim()}`;
+        }
+    } else if (type === "Likert Scale") {
+        const responses = ["Strongly Disagree", "Disagree", "Neutral", "Agree", "Strongly Agree"];
+        return `Sample response: ${responses[Math.floor(Math.random() * responses.length)]}`;
+    } else {
+        // Open-ended sample answers
+        const sampleAnswers = [
+            `This is a sample response that demonstrates how a participant might answer this question about ${topic.toLowerCase()}.`,
+            `A typical response might highlight personal experiences or opinions related to ${topic.toLowerCase()}.`,
+            `Participants often share insights based on their interaction with ${topic.toLowerCase()} in this context.`,
+            `This answer would typically reflect the respondent's perspective on ${topic.toLowerCase()} and its impact.`
+        ];
+        return sampleAnswers[Math.floor(Math.random() * sampleAnswers.length)];
+    }
+    
+    return "Sample answer not available for this question type.";
+}
+
+function toggleAnswers() {
+    const answersSection = document.getElementById("answersSection");
+    const viewBtn = document.querySelector('.view-answers-btn');
+    
+    if (answersSection.style.display === "block") {
+        answersSection.style.display = "none";
+        viewBtn.innerHTML = '<span>👁️</span> View Answers';
+    } else {
+        answersSection.style.display = "block";
+        viewBtn.innerHTML = '<span>🙈</span> Hide Answers';
+    }
+}
+
+function copyToClipboard() {
+    const outputText = document.getElementById("outputContent").innerText;
+    navigator.clipboard.writeText(outputText).then(() => {
+        const copyBtn = document.querySelector('.copy-btn');
+        const originalText = copyBtn.innerHTML;
+        copyBtn.innerHTML = '<span>✅</span> Copied!';
+        setTimeout(() => {
+            copyBtn.innerHTML = originalText;
+        }, 2000);
+    });
+}
+
+function downloadAsWord() {
+    const outputText = document.getElementById("outputContent").innerText;
+    
+    // Create a Blob with the text content
+    const blob = new Blob([outputText], { type: 'application/msword' });
+    
+    // Create a temporary URL for the Blob
+    const url = URL.createObjectURL(blob);
+    
+    // Create a temporary link element to trigger the download
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'SurveyGenAI_Questions.doc';
+    document.body.appendChild(a);
+    a.click();
+    
+    // Clean up
+    setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }, 100);
+}
+</script>
+</body>
+</html>
